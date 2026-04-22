@@ -1,29 +1,24 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import AnalyticsCards from "@/components/AnalyticsCards";
-import ActivityFeed from "@/components/ActivityFeed";
 import DashboardSkeleton from "@/components/DashboardSkeleton";
 import Link from "next/link";
 import {
   useMerchantHydrated,
   useHydrateMerchantStore,
   useMerchantApiKey,
-  useMerchantMetadata,
 } from "@/lib/merchant-store";
-import { useTranslations } from "next-intl";
 import FirstApiKeyModal from "@/components/FirstApiKeyModal";
+import FirstPaymentCelebration from "@/components/FirstPaymentCelebration";
 import PaymentMetrics from "@/components/PaymentMetrics";
 import RecentPayments from "@/components/RecentPayments";
 import WithdrawModal from "@/components/WithdrawModal";
 
 export default function DashboardPage() {
-  const t = useTranslations("dashboardPage");
   const [isFirstKeyModalOpen, setIsFirstKeyModalOpen] = useState(false);
   const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
   const hydrated = useMerchantHydrated();
   const apiKey = useMerchantApiKey();
-  const merchant = useMerchantMetadata();
   const [loading, setLoading] = useState(true);
 
   useHydrateMerchantStore();

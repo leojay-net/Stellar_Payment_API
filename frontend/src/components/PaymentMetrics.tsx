@@ -26,7 +26,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { localeToLanguageTag } from "@/i18n/config";
-import MetricsSkeleton from "@/components/MetricsSkeleton";
 import DensityGrid from "@/components/DensityGrid";
 
 type TimeRange = "7D" | "30D" | "1Y";
@@ -250,11 +249,7 @@ function ChartExportButton({
   );
 }
 
-export default function PaymentMetrics({
-  showSkeleton = false,
-}: {
-  showSkeleton?: boolean;
-}) {
+export default function PaymentMetrics() {
   const t = useTranslations("paymentMetrics");
   const locale = localeToLanguageTag(useLocale());
   const [summary, setSummary] = useState<MetricsResponse | null>(null);
@@ -269,6 +264,17 @@ export default function PaymentMetrics({
   const chartContainerRef = useRef<HTMLDivElement>(null);
 
   useHydrateMerchantStore();
+
+  const handleExport = async (format: ExportFormat, ref: RefObject<HTMLDivElement>) => {
+    setExporting(true);
+    try {
+      await exportChart(ref, format, "payment-metrics");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : String(err));
+    } finally {
+      setExporting(false);
+    }
+  };
 
   useEffect(() => {
     if (!hydrated || !apiKey) return;
